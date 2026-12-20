@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expenses — Finance &amp; Subscription Tracker</title>
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <span>
+          <span class="brand-name">LedgerFlow</span>
+          <span class="brand-tag">Personal Finance</span>
+        </span>
+      </a>
+      <nav>
+        <p class="nav-section-label">Overview</p>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></a></li>
+          <li><a class="nav-link" href="expenses.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/><circle cx="19" cy="17" r="2"/></svg><span>Expenses</span></a></li>
+          <li><a class="nav-link" href="subscriptions.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>Subscriptions</span><span class="nav-count num" style="display: none;">0</span></a></li>
+        </ul>
+        <p class="nav-section-label">Planning</p>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="goals.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Savings Goals</span></a></li>
+          <li><a class="nav-link" href="analytics.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3"/><path d="M12 10v8"/><path d="M17 6v12"/></svg><span>Analytics</span></a></li>
+          <li><a class="nav-link" href="settings.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.69.29 1.15.97 1.15 1.73V11a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="currency-chip">
+          <span class="font-semibold">Base Currency</span>
+          <span class="num font-bold">INR (₹)</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="cluster">
+          <a class="topbar-brand-mobile" href="index.html">
+            <span class="brand-mark" aria-hidden="true">₹</span>
+            <span>LedgerFlow</span>
+          </a>
+          <div class="month-switcher" aria-label="Active billing month">
+            <button class="month-btn" type="button" aria-label="Previous month">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <span class="month-label num">Dec 2026</span>
+            <button class="month-btn" type="button" aria-label="Next month">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-secondary btn-sm" href="settings.html#import-export">Export CSV</a>
+        </div>
+      </header>
+
+      <main class="content" id="main-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">One-Off Expenses</h1>
+            <p class="page-subtitle">Ad-hoc purchases isolated from recurring bills so discretionary trends stay accurate.</p>
+          </div>
+          <span class="badge badge-variable num">Variable Total: ₹0.00</span>
+        </div>
+
+        <!-- Quick Summary Band -->
+        <section class="summary-band" aria-label="Expense summary">
+          <div>
+            <p class="summary-stat-label">Entries This Month</p>
+            <p class="summary-stat-value num">0</p>
+          </div>
+          <div>
+            <p class="summary-stat-label">Average Per Entry</p>
+            <p class="summary-stat-value num">₹0</p>
+          </div>
+          <div>
+            <p class="summary-stat-label">Top Payment Mode</p>
+            <p class="summary-stat-value">—</p>
+          </div>
+          <div>
+            <p class="summary-stat-label">Largest Expense</p>
+            <p class="summary-stat-value num">₹0</p>
+          </div>
+        </section>
+
+        <!-- Pure HTML Expandable Add Expense Form -->
+        <details class="panel-details" id="add-expense" open>
+          <summary class="panel-summary">
+            <span class="cluster">
+              <svg class="icon-sm text-variable" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span>Log One-Off Expense</span>
+            </span>
+            <span class="cluster">
+              <span class="panel-summary-hint">Stored in INR paise</span>
+              <svg class="icon-sm chevron text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </summary>
+          <div class="panel-body">
+            <form action="#" method="post" class="stack-md" novalidate>
+              <div class="form-grid">
+                <div class="form-field form-field-span-2">
+                  <label class="form-label" for="exp-title">Title / Merchant</label>
+                  <input class="input" id="exp-title" name="title" type="text" placeholder="e.g., DMart Kirana, Blinkit, IndianOil Petrol" required />
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="exp-amount">Amount (INR)</label>
+                  <div class="input-prefix-wrap">
+                    <span class="input-prefix" aria-hidden="true">₹</span>
+                    <input class="input input-with-prefix num" id="exp-amount" name="amount" type="number" step="100" min="0" placeholder="0" required />
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="exp-category">Category</label>
+                  <select class="select" id="exp-category" name="category">
+                    <option>Kirana &amp; Groceries</option>
+                    <option>Shopping &amp; Dining</option>
+                    <option>Fuel, Auto &amp; Metro</option>
+                    <option>Utilities &amp; Telecom</option>
+                    <option>Health &amp; Insurance</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="exp-date">Date</label>
+                  <input class="input num" id="exp-date" name="spent_at" type="date" value="2026-12-19" required />
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="exp-payment">Payment Mode</label>
+                  <select class="select" id="exp-payment" name="payment_mode">
+                    <option value="upi">UPI (GPay / PhonePe / Paytm)</option>
+                    <option value="card">Credit Card / RuPay UPI</option>
+                    <option value="debit">Debit Card</option>
+                    <option value="cash">Cash</option>
+                    <option value="bank">NetBanking / IMPS / NEFT</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+
+                <div class="form-field form-field-full">
+                  <label class="form-label" for="exp-notes">Notes (optional)</label>
+                  <input class="input" id="exp-notes" name="notes" type="text" placeholder="Add receipt ref, UPI note, or context..." />
+                </div>
+
+                <div class="form-field form-field-full">
+                  <span class="form-label">Payment Receipt Photo / PDF (optional)</span>
+                  <div class="receipt-picker">
+                    <label class="receipt-file-btn" for="exp-receipt-camera">
+                      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                      <span>Take Photo</span>
+                      <input id="exp-receipt-camera" type="file" accept="image/*" capture="environment" />
+                    </label>
+                    <label class="receipt-file-btn" for="exp-receipt">
+                      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                      <span>Attach File / Screenshot</span>
+                      <input id="exp-receipt" type="file" accept="image/*,application/pdf" />
+                    </label>
+                    <span class="receipt-chip" id="exp-receipt-chip" hidden>
+                      <span class="truncate" id="exp-receipt-name"></span>
+                      <button type="button" id="exp-receipt-clear" aria-label="Remove selected receipt">×</button>
+                    </span>
+                    <span class="text-muted" style="font-size: var(--text-xs);">JPG, PNG, WebP, or PDF (auto-compressed, private to you)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cluster-between">
+                <span class="text-muted" style="font-size: var(--text-xs);">Duplicate entries from CSV/JSON imports are auto-skipped via <code>dedupe_key</code>.</span>
+                <div class="cluster">
+                  <button class="btn btn-secondary" type="reset">Clear</button>
+                  <button class="btn btn-primary" type="submit">Save Expense</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </details>
+
+        <!-- Filters -->
+        <section class="filter-bar" aria-label="Filter expenses">
+          <div class="search-wrap">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input class="input" type="search" placeholder="Search merchant, title, or note..." aria-label="Search expenses" />
+          </div>
+          <select class="select" style="width: auto; min-width: 165px;" aria-label="Filter by category">
+            <option>All Categories</option>
+            <option>Kirana &amp; Groceries</option>
+            <option>Shopping &amp; Dining</option>
+            <option>Fuel, Auto &amp; Metro</option>
+            <option>Utilities &amp; Telecom</option>
+            <option>Health &amp; Insurance</option>
+          </select>
+          <select class="select" style="width: auto; min-width: 150px;" aria-label="Filter by payment mode">
+            <option>All Payments</option>
+            <option>UPI</option>
+            <option>Credit Card</option>
+            <option>Debit Card</option>
+            <option>Cash</option>
+            <option>NetBanking / IMPS</option>
+          </select>
+          <select class="select" style="width: auto; min-width: 135px;" aria-label="Sort expenses">
+            <option>Newest first</option>
+            <option>Highest amount</option>
+            <option>Lowest amount</option>
+          </select>
+        </section>
+
+        <!-- Grouped Expense Ledger -->
+        <section class="card" aria-label="Expense ledger">
+          <div class="table-wrap">
+            <table class="data-table responsive-table">
+              <thead>
+                <tr>
+                  <th scope="col">Expense</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Payment Mode</th>
+                  <th scope="col" class="text-right">Amount</th>
+                  <th scope="col" class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="5" class="empty-state">
+                    <p class="empty-state-title">No expenses yet</p>
+                    <p>Log your first one-off expense above.</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a class="mobile-nav-link" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Home</span></a>
+    <a class="mobile-nav-link" href="expenses.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg><span>Expenses</span></a>
+    <a class="mobile-nav-link" href="subscriptions.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>Subs</span></a>
+    <a class="mobile-nav-link" href="goals.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Goals</span></a>
+    <a class="mobile-nav-link" href="analytics.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3"/><path d="M12 10v8"/><path d="M17 6v12"/></svg><span>Stats</span></a>
+  </nav>
+
+  <!-- Secure Receipt Preview Modal -->
+  <dialog class="receipt-modal" id="receipt-modal" aria-labelledby="receipt-modal-title">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title" id="receipt-modal-title">Payment Receipt</h2>
+        <p class="card-subtitle">Private 5-minute secure preview link</p>
+      </div>
+      <button class="icon-btn" type="button" id="receipt-modal-close" aria-label="Close receipt preview">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="receipt-modal-body" id="receipt-modal-body">
+      <p class="text-muted">Loading receipt…</p>
+    </div>
+    <div class="receipt-modal-foot">
+      <button class="btn btn-danger-soft btn-sm" type="button" id="receipt-delete-btn">Remove Receipt</button>
+      <div class="cluster">
+        <a class="btn btn-secondary btn-sm" id="receipt-open-link" href="#" target="_blank" rel="noopener noreferrer">Open Full</a>
+        <button class="btn btn-primary btn-sm" type="button" id="receipt-done-btn">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="../js/expenses.js"></script>
+</body>
+</html>

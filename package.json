@@ -1,0 +1,26 @@
+{
+  "name": "ledgerflow-finance-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal Finance & Subscription Tracker (INR) powered by HTML/CSS/JS, Express, Drizzle ORM, and Supabase Postgres.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node --test tests/unit/*.test.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.2",
+    "drizzle-orm": "^0.45.1",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "papaparse": "^5.5.3",
+    "postgres": "^3.4.7",
+    "zod": "^4.1.11"
+  }
+}

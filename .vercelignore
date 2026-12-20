@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+open.bat
+tests/
+node_modules/
+.git/

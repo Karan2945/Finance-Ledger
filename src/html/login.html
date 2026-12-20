@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — LedgerFlow Finance Tracker</title>
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-card" aria-labelledby="auth-heading">
+    <div class="auth-brand">
+      <span class="brand-mark" aria-hidden="true">₹</span>
+      <div>
+        <span class="brand-name">LedgerFlow</span>
+        <span class="brand-tag">Personal Finance &amp; Subscriptions (INR)</span>
+      </div>
+    </div>
+
+    <div>
+      <h1 class="auth-title" id="auth-heading">Welcome back</h1>
+      <p class="auth-subtitle" id="auth-subtitle">Sign in to access your private expense ledger and renewal alerts.</p>
+    </div>
+
+    <div class="auth-tabs" id="auth-tabs" role="tablist" aria-label="Authentication mode">
+      <button class="auth-tab is-active" type="button" role="tab" aria-selected="true" data-mode="login">Sign In</button>
+      <button class="auth-tab" type="button" role="tab" aria-selected="false" data-mode="signup">Create Account</button>
+    </div>
+
+    <div class="auth-message" id="auth-message" role="alert" hidden></div>
+
+    <form id="auth-form" class="stack-md" novalidate>
+      <div class="form-field" id="email-field">
+        <label class="form-label" for="auth-email">Email Address</label>
+        <input class="input" id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+      </div>
+
+      <div class="form-field" id="password-field">
+        <label class="form-label" for="auth-password" id="password-label">Password</label>
+        <input class="input" id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="8" required />
+        <span class="cell-secondary" id="password-hint" hidden>Use at least 8 characters.</span>
+      </div>
+
+      <button class="btn btn-primary auth-submit" type="submit" id="auth-submit">Sign In</button>
+
+      <div style="text-align: center;">
+        <button class="btn-link-subtle" type="button" id="forgot-toggle">Forgot password?</button>
+      </div>
+    </form>
+
+    <p class="auth-foot">
+      Every account has its own private Supabase-protected workspace. Expenses, subscriptions, and savings goals are strictly isolated per user.
+    </p>
+  </main>
+
+  <script type="module" src="../js/login.js"></script>
+</body>
+</html>

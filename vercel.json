@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "schedules": {
+    "billing-rollover": {
+      "schedule": "30 0 * * *",
+      "timezone": "Asia/Kolkata",
+      "path": "/api/schedules/rollover",
+      "requestMethod": "POST"
+    }
+  }
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subscriptions — Finance &amp; Subscription Tracker</title>
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <span>
+          <span class="brand-name">LedgerFlow</span>
+          <span class="brand-tag">Personal Finance</span>
+        </span>
+      </a>
+      <nav>
+        <p class="nav-section-label">Overview</p>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></a></li>
+          <li><a class="nav-link" href="expenses.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/><circle cx="19" cy="17" r="2"/></svg><span>Expenses</span></a></li>
+          <li><a class="nav-link" href="subscriptions.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>Subscriptions</span><span class="nav-count num" style="display: none;">0</span></a></li>
+        </ul>
+        <p class="nav-section-label">Planning</p>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="goals.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Savings Goals</span></a></li>
+          <li><a class="nav-link" href="analytics.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3"/><path d="M12 10v8"/><path d="M17 6v12"/></svg><span>Analytics</span></a></li>
+          <li><a class="nav-link" href="settings.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.69.29 1.15.97 1.15 1.73V11a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="currency-chip">
+          <span class="font-semibold">Base Currency</span>
+          <span class="num font-bold">INR (₹)</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="cluster">
+          <a class="topbar-brand-mobile" href="index.html">
+            <span class="brand-mark" aria-hidden="true">₹</span>
+            <span>LedgerFlow</span>
+          </a>
+          <div class="month-switcher" aria-label="Active billing month">
+            <button class="month-btn" type="button" aria-label="Previous month"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <span class="month-label num">Dec 2026</span>
+            <button class="month-btn" type="button" aria-label="Next month"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-primary btn-sm" href="#add-subscription">+ Add Recurring</a>
+        </div>
+      </header>
+
+      <main class="content" id="main-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Subscriptions &amp; Recurring Bills</h1>
+            <p class="page-subtitle">Track monthly, quarterly, and yearly commitments with anchor days, auto-renew flags, and price-hike diffs.</p>
+          </div>
+          <span class="badge badge-fixed num">Fixed Burn: ₹0 / mo</span>
+        </div>
+
+        <!-- Summary Strip -->
+        <section class="summary-band" aria-label="Subscription burn summary">
+          <div>
+            <p class="summary-stat-label">Normalized Monthly Burn</p>
+            <p class="summary-stat-value num text-fixed">₹0</p>
+          </div>
+          <div>
+            <p class="summary-stat-label">Annualized Total</p>
+            <p class="summary-stat-value num">₹0</p>
+          </div>
+          <div>
+            <p class="summary-stat-label">Renewing Within 7 Days</p>
+            <p class="summary-stat-value num text-warning">0 <span style="font-size: var(--text-xs); font-weight: 500;">(₹0)</span></p>
+          </div>
+          <div>
+            <p class="summary-stat-label">Price Hikes Flagged</p>
+            <p class="summary-stat-value num text-danger">0 <span style="font-size: var(--text-xs); font-weight: 500;">(+₹0)</span></p>
+          </div>
+        </section>
+
+        <!-- Add Subscription Expandable Form -->
+        <details class="panel-details" id="add-subscription">
+          <summary class="panel-summary">
+            <span class="cluster">
+              <svg class="icon-sm text-fixed" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span>Add Recurring Subscription / Bill</span>
+            </span>
+            <span class="cluster">
+              <span class="panel-summary-hint">next_billing_date computed server-side</span>
+              <svg class="icon-sm chevron text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </summary>
+          <div class="panel-body">
+            <form action="#" method="post" class="stack-md" novalidate>
+              <div class="form-grid">
+                <div class="form-field form-field-span-2">
+                  <label class="form-label" for="sub-name">Service / Bill Name</label>
+                  <input class="input" id="sub-name" name="name" type="text" placeholder="e.g., JioFiber, JioHotstar, House Rent, LIC" required />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="sub-amount">Renewal Amount (INR)</label>
+                  <div class="input-prefix-wrap">
+                    <span class="input-prefix" aria-hidden="true">₹</span>
+                    <input class="input input-with-prefix num" id="sub-amount" name="amount" type="number" step="100" min="0" placeholder="0" required />
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="sub-cadence">Billing Cadence</label>
+                  <select class="select" id="sub-cadence" name="cadence">
+                    <option value="monthly">Monthly</option>
+                    <option value="quarterly">Quarterly</option>
+                    <option value="yearly">Yearly</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="sub-anchor">Billing Anchor Day (1–31)</label>
+                  <input class="input num" id="sub-anchor" name="billing_anchor_day" type="number" min="1" max="31" value="1" required />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="sub-category">Category</label>
+                  <select class="select" id="sub-category" name="category">
+                    <option>OTT &amp; Subscriptions</option>
+                    <option>Rent &amp; Maintenance</option>
+                    <option>Utilities &amp; Telecom</option>
+                    <option>Health &amp; Insurance</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="cluster-between">
+                <label class="switch">
+                  <input type="checkbox" name="auto_renew" checked />
+                  <span class="switch-track" aria-hidden="true"></span>
+                  <span>Auto-renew enabled</span>
+                </label>
+                <div class="cluster">
+                  <button class="btn btn-secondary" type="reset">Clear</button>
+                  <button class="btn btn-primary" type="submit">Save Subscription</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </details>
+
+        <!-- View Tabs -->
+        <div class="cluster-between">
+          <div class="tabs" role="tablist" aria-label="Subscription filters">
+            <a class="tab is-active" href="#active" aria-current="true">Active <span class="tab-count num">0</span></a>
+            <a class="tab" href="#soon">Renewing Soon (7d) <span class="tab-count tab-count-warn num">0</span></a>
+            <a class="tab" href="#hikes">Price Hikes <span class="tab-count tab-count-danger num">0</span></a>
+            <a class="tab" href="#paused">Paused <span class="tab-count num">0</span></a>
+          </div>
+          <span class="text-muted" style="font-size: var(--text-xs);">Click any row to view cycle price history</span>
+        </div>
+
+        <!-- Subscription list populated dynamically from Supabase -->
+        <section class="sub-list" aria-label="Active subscriptions list">
+          <div class="card empty-state">
+            <p class="empty-state-title">No subscriptions yet</p>
+            <p>Add a recurring subscription or bill above.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a class="mobile-nav-link" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Home</span></a>
+    <a class="mobile-nav-link" href="expenses.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg><span>Expenses</span></a>
+    <a class="mobile-nav-link" href="subscriptions.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>Subs</span></a>
+    <a class="mobile-nav-link" href="goals.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Goals</span></a>
+    <a class="mobile-nav-link" href="analytics.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3"/><path d="M12 10v8"/><path d="M17 6v12"/></svg><span>Stats</span></a>
+  </nav>
+  <script type="module" src="../js/subscriptions.js"></script>
+</body>
+</html>

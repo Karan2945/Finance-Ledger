@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics — Finance &amp; Subscription Tracker</title>
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <span>
+          <span class="brand-name">LedgerFlow</span>
+          <span class="brand-tag">Personal Finance</span>
+        </span>
+      </a>
+      <nav>
+        <p class="nav-section-label">Overview</p>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></a></li>
+          <li><a class="nav-link" href="expenses.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/><circle cx="19" cy="17" r="2"/></svg><span>Expenses</span></a></li>
+          <li><a class="nav-link" href="subscriptions.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>Subscriptions</span><span class="nav-count num" style="display: none;">0</span></a></li>
+        </ul>
+        <p class="nav-section-label">Planning</p>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="goals.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Savings Goals</span></a></li>
+          <li><a class="nav-link" href="analytics.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3"/><path d="M12 10v8"/><path d="M17 6v12"/></svg><span>Analytics</span></a></li>
+          <li><a class="nav-link" href="settings.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.69.29 1.15.97 1.15 1.73V11a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="currency-chip">
+          <span class="font-semibold">Base Currency</span>
+          <span class="num font-bold">INR (₹)</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="cluster">
+          <a class="topbar-brand-mobile" href="index.html">
+            <span class="brand-mark" aria-hidden="true">₹</span>
+            <span>LedgerFlow</span>
+          </a>
+          <div class="month-switcher" aria-label="Active billing month">
+            <button class="month-btn" type="button" aria-label="Previous month"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <span class="month-label num">Dec 2026</span>
+            <button class="month-btn" type="button" aria-label="Next month"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="tabs" role="tablist" aria-label="Timeframe">
+            <a class="tab" href="#3m">3M</a>
+            <a class="tab is-active" href="#6m" aria-current="true">6M</a>
+            <a class="tab" href="#12m">12M</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="main-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Smart Analytics</h1>
+            <p class="page-subtitle">Month-over-month spend delta, fixed vs. variable trends, category share, and annual renewal forecast.</p>
+          </div>
+        </div>
+
+        <!-- Insight Strip -->
+        <section class="grid-3" aria-label="Analytics highlights">
+          <article class="kpi-card">
+            <span class="kpi-label">MoM Spend Delta</span>
+            <p class="kpi-value num">₹0</p>
+            <div class="kpi-foot"><span class="badge badge-neutral num">—</span><span>Loading comparison…</span></div>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">6-Month Average</span>
+            <p class="kpi-value num">₹0</p>
+            <div class="kpi-foot"><span>₹0 fixed · ₹0 variable</span></div>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Heaviest Upcoming Month</span>
+            <p class="kpi-value num">—</p>
+            <div class="kpi-foot"><span>No active renewals yet</span></div>
+          </article>
+        </section>
+
+        <!-- Stacked Monthly Spend Chart -->
+        <section class="card" aria-labelledby="mom-heading">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="mom-heading">Month-over-Month Spend (Fixed vs. Variable)</h2>
+              <p class="card-subtitle">Stacked bars isolate steady subscriptions from discretionary swings</p>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-swatch"><span class="swatch" style="--sw: var(--fixed);"></span>Fixed Burn</span>
+              <span class="legend-swatch"><span class="swatch" style="--sw: var(--variable);"></span>Variable Spend</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="bar-chart" role="img" aria-label="Stacked spend chart"></div>
+            <div class="bar-labels"></div>
+          </div>
+        </section>
+
+        <!-- Fixed vs Variable Ratio + Category Share -->
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Fixed vs. Variable Ratio</h2>
+                <p class="card-subtitle">Monthly allocation</p>
+              </div>
+            </div>
+            <div class="card-body stack-lg">
+              <div class="split-meter" style="height: 20px;" role="img" aria-label="Fixed vs variable allocation">
+                <span class="split-seg-fixed" style="--fixed-pct: 0%;"></span>
+                <span class="split-seg-variable" style="--var-pct: 0%;"></span>
+              </div>
+              <div class="grid-2">
+                <div class="card card-pad" style="background: var(--fixed-soft); border-color: var(--brand-border); box-shadow: none;">
+                  <p class="kpi-label text-fixed">Fixed Burn</p>
+                  <p class="summary-stat-value num text-fixed">₹0</p>
+                  <p class="cell-secondary">0% of total · Predictable</p>
+                </div>
+                <div class="card card-pad" style="background: var(--variable-soft); border-color: #99f6e4; box-shadow: none;">
+                  <p class="kpi-label text-variable">Variable Spend</p>
+                  <p class="summary-stat-value num text-variable">₹0</p>
+                  <p class="cell-secondary">0% of total · Discretionary</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Category Share Ranked</h2>
+                <p class="card-subtitle">Share of total monthly outflow</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <ul class="rank-list">
+                <li class="text-muted">No spend recorded yet.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Annual Renewal Forecast -->
+        <section class="card" aria-labelledby="forecast-heading">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="forecast-heading">12-Month Recurring Renewal Forecast</h2>
+              <p class="card-subtitle">Spot spike months where quarterly or yearly renewals land together</p>
+            </div>
+            <span class="badge badge-warning">Highlighted = Above average renewal cashflow</span>
+          </div>
+          <div class="card-body">
+            <div class="calendar-grid">
+              <p class="text-muted">No recurring renewals scheduled yet.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a class="mobile-nav-link" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Home</span></a>
+    <a class="mobile-nav-link" href="expenses.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg><span>Expenses</span></a>
+    <a class="mobile-nav-link" href="subscriptions.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>Subs</span></a>
+    <a class="mobile-nav-link" href="goals.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Goals</span></a>
+    <a class="mobile-nav-link" href="analytics.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3"/><path d="M12 10v8"/><path d="M17 6v12"/></svg><span>Stats</span></a>
+  </nav>
+  <script type="module" src="../js/analytics.js"></script>
+</body>
+</html>

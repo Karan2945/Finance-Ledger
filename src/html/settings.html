@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — Finance &amp; Subscription Tracker</title>
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <span>
+          <span class="brand-name">LedgerFlow</span>
+          <span class="brand-tag">Personal Finance</span>
+        </span>
+      </a>
+      <nav>
+        <p class="nav-section-label">Overview</p>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></a></li>
+          <li><a class="nav-link" href="expenses.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/><circle cx="19" cy="17" r="2"/></svg><span>Expenses</span></a></li>
+          <li><a class="nav-link" href="subscriptions.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>Subscriptions</span><span class="nav-count num" style="display: none;">0</span></a></li>
+        </ul>
+        <p class="nav-section-label">Planning</p>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="goals.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Savings Goals</span></a></li>
+          <li><a class="nav-link" href="analytics.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3"/><path d="M12 10v8"/><path d="M17 6v12"/></svg><span>Analytics</span></a></li>
+          <li><a class="nav-link" href="settings.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.69.29 1.15.97 1.15 1.73V11a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="currency-chip">
+          <span class="font-semibold">Base Currency</span>
+          <span class="num font-bold">INR (₹)</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="cluster">
+          <a class="topbar-brand-mobile" href="index.html">
+            <span class="brand-mark" aria-hidden="true">₹</span>
+            <span>LedgerFlow</span>
+          </a>
+          <span class="font-semibold text-secondary">Workspace Preferences</span>
+        </div>
+        <div class="topbar-actions"></div>
+      </header>
+
+      <main class="content" id="main-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Settings &amp; Data Portability</h1>
+            <p class="page-subtitle">Configure renewal warning windows, categories, and idempotent CSV/JSON import-export.</p>
+          </div>
+          <span class="badge badge-neutral">Locale: en-IN · INR (₹)</span>
+        </div>
+
+        <!-- Account & Demo Data -->
+        <section class="card" id="account-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Account</h2>
+              <p class="card-subtitle">Your data is privately scoped to this Supabase Auth account</p>
+            </div>
+            <button class="btn btn-danger-soft btn-sm" type="button" id="settings-signout">Sign Out</button>
+          </div>
+          <div class="card-body cluster-between">
+            <div>
+              <p class="cell-primary" id="settings-user-email">Signed in</p>
+              <p class="cell-secondary">New account? Load realistic Indian-market sample data to explore all charts and alerts.</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" type="button" id="load-demo-btn">Load Sample Indian Data</button>
+          </div>
+        </section>
+
+        <!-- Renewal Alert Preferences -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Renewal Warning Window</h2>
+              <p class="card-subtitle">Flag active subscriptions whose next_billing_date falls within this window</p>
+            </div>
+          </div>
+          <div class="card-body stack-md">
+            <fieldset style="border: 0; padding: 0; margin: 0;">
+              <legend class="sr-only">Upcoming renewal alert threshold</legend>
+              <div class="radio-pills">
+                <label class="radio-pill"><input type="radio" name="alert_window" value="3" /><span>3 days before</span></label>
+                <label class="radio-pill"><input type="radio" name="alert_window" value="7" checked /><span>7 days before</span></label>
+                <label class="radio-pill"><input type="radio" name="alert_window" value="14" /><span>14 days before</span></label>
+                <label class="radio-pill"><input type="radio" name="alert_window" value="30" /><span>30 days before</span></label>
+              </div>
+            </fieldset>
+
+            <div class="cluster-between" style="padding-top: var(--space-2); border-top: 1px solid var(--border-subtle);">
+              <label class="switch">
+                <input type="checkbox" checked />
+                <span class="switch-track" aria-hidden="true"></span>
+                <span>Highlight price-hike diffs on the Dashboard banner</span>
+              </label>
+              <button class="btn btn-primary btn-sm" type="button">Save Preference</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="card" id="categories-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Categories</h2>
+              <p class="card-subtitle">Default Indian categories plus your own custom tags</p>
+            </div>
+          </div>
+          <div class="card-body stack-md">
+            <div class="category-chip-grid" id="default-categories">
+              <span class="category-chip"><span class="dot" style="--dot-color: var(--cat-housing);"></span>Rent &amp; Maintenance</span>
+              <span class="category-chip"><span class="dot" style="--dot-color: var(--cat-food);"></span>Kirana &amp; Groceries</span>
+              <span class="category-chip"><span class="dot" style="--dot-color: var(--cat-shopping);"></span>Shopping &amp; Dining</span>
+              <span class="category-chip"><span class="dot" style="--dot-color: var(--cat-utilities);"></span>Utilities &amp; Telecom</span>
+              <span class="category-chip"><span class="dot" style="--dot-color: var(--cat-transport);"></span>Fuel, Auto &amp; Metro</span>
+              <span class="category-chip"><span class="dot" style="--dot-color: var(--cat-health);"></span>Health &amp; Insurance</span>
+              <span class="category-chip"><span class="dot" style="--dot-color: var(--cat-entertainment);"></span>OTT &amp; Subscriptions</span>
+              <span class="category-chip"><span class="dot" style="--dot-color: var(--cat-other);"></span>Other</span>
+            </div>
+            <div class="category-chip-grid" id="custom-categories"></div>
+            <form class="cluster" id="add-category-form" style="padding-top: var(--space-2); border-top: 1px solid var(--border-subtle);">
+              <input class="input" id="cat-name" type="text" placeholder="Add custom category (e.g., Education, Investments)" style="flex: 1 1 200px;" maxlength="60" required />
+              <select class="select" id="cat-kind" style="width: auto;">
+                <option value="both">Both</option>
+                <option value="expense">Expense</option>
+                <option value="subscription">Subscription</option>
+              </select>
+              <input class="input" id="cat-color" type="color" value="#4f46e5" aria-label="Category color" style="width: 44px; height: 38px; padding: 2px;" />
+              <button class="btn btn-secondary btn-sm" type="submit">+ Add</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Import / Export -->
+        <section class="grid-2" id="import-export">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Import CSV / JSON</h2>
+                <p class="card-subtitle">Uses deduplication keys to skip already-imported rows</p>
+              </div>
+            </div>
+            <div class="card-body stack-md">
+              <label class="dropzone" for="import-file">
+                <input id="import-file" type="file" accept=".csv,.json" />
+                <svg class="icon-lg text-fixed" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span class="font-semibold">Click or drop a .csv or .json file</span>
+                <span class="text-muted" style="font-size: var(--text-xs);">GPay / PhonePe / Paytm export, bank statement, or prior LedgerFlow backup</span>
+              </label>
+
+              <div class="alert alert-info" role="status">
+                <div class="alert-content">
+                  <div>
+                    <p class="alert-title">Dry-Run Preview Layout (Sample)</p>
+                    <p class="alert-desc num"><strong>14</strong> new rows ready · <strong>3</strong> duplicates skipped · <strong>1</strong> invalid row</p>
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-sm" type="button">Commit Import</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Export Data</h2>
+                <p class="card-subtitle">Download clean CSV or full JSON backup</p>
+              </div>
+            </div>
+            <div class="card-body stack-sm">
+              <div class="export-card">
+                <div>
+                  <p class="cell-primary">One-Off Expenses</p>
+                  <p class="cell-secondary">CSV with deduplication keys</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" type="button">Export CSV</button>
+              </div>
+              <div class="export-card">
+                <div>
+                  <p class="cell-primary">Subscriptions</p>
+                  <p class="cell-secondary">Includes anchor day &amp; next billing date</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" type="button">Export CSV</button>
+              </div>
+              <div class="export-card">
+                <div>
+                  <p class="cell-primary">Savings Goals</p>
+                  <p class="cell-secondary">Targets, saved amounts &amp; dates</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" type="button">Export JSON</button>
+              </div>
+              <div class="export-card">
+                <div>
+                  <p class="cell-primary">Full Backup Bundle</p>
+                  <p class="cell-secondary">All 3 tables in one portable JSON</p>
+                </div>
+                <button class="btn btn-primary btn-sm" type="button">Download JSON</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a class="mobile-nav-link" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Home</span></a>
+    <a class="mobile-nav-link" href="expenses.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg><span>Expenses</span></a>
+    <a class="mobile-nav-link" href="subscriptions.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>Subs</span></a>
+    <a class="mobile-nav-link" href="goals.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Goals</span></a>
+    <a class="mobile-nav-link" href="analytics.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3"/><path d="M12 10v8"/><path d="M17 6v12"/></svg><span>Stats</span></a>
+  </nav>
+  <script type="module" src="../js/settings.js"></script>
+</body>
+</html>
