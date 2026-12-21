@@ -116,6 +116,7 @@ const CATEGORY_COLORS = {
   'Health & Insurance': 'var(--cat-health)',
   'OTT & Subscriptions': 'var(--cat-entertainment)',
   Subscriptions: 'var(--cat-entertainment)',
+  'Agricultural Expenses': 'var(--cat-agriculture)',
   Other: 'var(--cat-other)',
 };
 
@@ -127,6 +128,7 @@ const CATEGORY_HEX = {
   'Shopping & Dining': '#d97706',
   'Health & Insurance': '#059669',
   'OTT & Subscriptions': '#db2777',
+  'Agricultural Expenses': '#65a30d',
   Other: '#64748b',
 };
 
