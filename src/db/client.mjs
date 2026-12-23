@@ -15,8 +15,12 @@ export class DatabaseConfigError extends Error {
   }
 }
 
+function cleanDatabaseUrl() {
+  return (process.env.DATABASE_URL || '').trim().replace(/^["']|["']$/g, '');
+}
+
 export function isDatabaseConfigured() {
-  const url = process.env.DATABASE_URL?.trim();
+  const url = cleanDatabaseUrl();
   if (!url) return false;
   if (url.includes('[YOUR-PASSWORD]') || url.includes('YOUR_PASSWORD')) return false;
   return /^postgres(ql)?:\/\//i.test(url);
@@ -28,7 +32,7 @@ export function isDatabaseConfigured() {
  * and Vercel Functions / Fluid Compute.
  */
 export function getDb() {
-  const url = process.env.DATABASE_URL?.trim();
+  const url = cleanDatabaseUrl();
   if (!isDatabaseConfigured()) {
     throw new DatabaseConfigError(
       'Database connection is not configured. Copy .env.example to .env and set DATABASE_URL from Supabase Dashboard (Project Settings → Connect → Transaction pooler).'
