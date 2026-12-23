@@ -16,7 +16,11 @@ export class DatabaseConfigError extends Error {
 }
 
 function cleanDatabaseUrl() {
-  return (process.env.DATABASE_URL || '').trim().replace(/^["']|["']$/g, '');
+  return (process.env.DATABASE_URL || '')
+    .trim()
+    .replace(/^DATABASE_URL=/i, '')
+    .trim()
+    .replace(/^["']|["']$/g, '');
 }
 
 export function isDatabaseConfigured() {
