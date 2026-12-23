@@ -156,7 +156,7 @@ router.get(
     const authConfigured = isAuthConfigured();
     const backendMode = getBackendMode();
 
-    let dbConnected = backendMode === 'supabase-rls';
+    let dbConnected = false;
     if (dbConfigured) {
       try {
         const db = getDb();
@@ -170,15 +170,20 @@ router.get(
     const session = authConfigured ? await resolveSessionUser(req, res) : null;
     const user = session ? { id: session.id, email: session.email } : null;
 
-    return res.status(dbConfigured && !dbConnected ? 503 : 200).json({
-      ok: backendMode !== 'none' && (!dbConfigured || dbConnected),
-      dbConfigured: backendMode !== 'none',
+    return res.status(!dbConfigured || !dbConnected ? 503 : 200).json({
+      ok: dbConfigured && dbConnected,
+      dbConfigured,
       dbConnected,
       backendMode,
       authConfigured,
       authenticated: Boolean(user),
       user,
       today,
+      ...(!dbConfigured
+        ? { message: 'DATABASE_URL not set in .env yet.' }
+        : !dbConnected
+          ? { error: 'Unable to connect to Postgres via Drizzle. Verify DATABASE_URL.' }
+          : {}),
     });
   })
 );
