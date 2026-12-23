@@ -157,13 +157,15 @@ router.get(
     const backendMode = getBackendMode();
 
     let dbConnected = false;
+    let dbErrorCode = null;
     if (dbConfigured) {
       try {
         const db = getDb();
         await db.execute(sql`select 1`);
         dbConnected = true;
-      } catch {
+      } catch (err) {
         dbConnected = false;
+        dbErrorCode = err?.code || err?.cause?.code || err?.name || 'ERR_UNKNOWN';
       }
     }
 
@@ -182,7 +184,7 @@ router.get(
       ...(!dbConfigured
         ? { message: 'DATABASE_URL not set in .env yet.' }
         : !dbConnected
-          ? { error: 'Unable to connect to Postgres via Drizzle. Verify DATABASE_URL.' }
+          ? { error: 'Unable to connect to Postgres via Drizzle. Verify DATABASE_URL.', dbErrorCode }
           : {}),
     });
   })
