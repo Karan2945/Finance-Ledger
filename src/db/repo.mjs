@@ -19,13 +19,56 @@ export function getBackendMode() {
   return 'drizzle';
 }
 
+function rsToPaise(val) {
+  return Math.round(Number(val) * 100);
+}
+
+function paiseToRs(paise) {
+  return (Number(paise) / 100).toFixed(2);
+}
+
+function mapExpIn(data) {
+  const out = { ...data };
+  if ('amountPaise' in out) {
+    out.amountRs = paiseToRs(out.amountPaise);
+    delete out.amountPaise;
+  }
+  return out;
+}
+
+function mapSubIn(data) {
+  const out = { ...data };
+  if ('amountPaise' in out) {
+    out.amountRs = paiseToRs(out.amountPaise);
+    delete out.amountPaise;
+  }
+  if ('previousAmountPaise' in out) {
+    out.previousAmountRs = out.previousAmountPaise == null ? null : paiseToRs(out.previousAmountPaise);
+    delete out.previousAmountPaise;
+  }
+  return out;
+}
+
+function mapGoalIn(data) {
+  const out = { ...data };
+  if ('targetPaise' in out) {
+    out.targetRs = paiseToRs(out.targetPaise);
+    delete out.targetPaise;
+  }
+  if ('savedPaise' in out) {
+    out.savedRs = paiseToRs(out.savedPaise);
+    delete out.savedPaise;
+  }
+  return out;
+}
+
 function mapExpOut(row) {
   if (!row) return null;
   return {
     id: row.id,
     userId: row.userId,
     title: row.title,
-    amountPaise: Number(row.amountPaise),
+    amountPaise: rsToPaise(row.amountRs),
     category: row.category,
     spentAt: row.spentAt,
     paymentMode: row.paymentMode,
@@ -42,8 +85,8 @@ function mapSubOut(row) {
     id: row.id,
     userId: row.userId,
     name: row.name,
-    amountPaise: Number(row.amountPaise),
-    previousAmountPaise: row.previousAmountPaise == null ? null : Number(row.previousAmountPaise),
+    amountPaise: rsToPaise(row.amountRs),
+    previousAmountPaise: row.previousAmountRs == null ? null : rsToPaise(row.previousAmountRs),
     cadence: row.cadence,
     billingAnchorDay: Number(row.billingAnchorDay),
     autoRenew: Boolean(row.autoRenew),
@@ -60,8 +103,8 @@ function mapGoalOut(row) {
     id: row.id,
     userId: row.userId,
     name: row.name,
-    targetPaise: Number(row.targetPaise),
-    savedPaise: Number(row.savedPaise),
+    targetPaise: rsToPaise(row.targetRs),
+    savedPaise: rsToPaise(row.savedRs),
     targetDate: row.targetDate ?? null,
     createdAt: row.createdAt,
   };
@@ -87,9 +130,9 @@ export async function listExpenses(
 
   const orderBy =
     sort === 'highest'
-      ? [desc(expenses.amountPaise), desc(expenses.spentAt)]
+      ? [desc(expenses.amountRs), desc(expenses.spentAt)]
       : sort === 'lowest'
-        ? [asc(expenses.amountPaise), desc(expenses.spentAt)]
+        ? [asc(expenses.amountRs), desc(expenses.spentAt)]
         : [desc(expenses.spentAt), desc(expenses.createdAt)];
 
   const rows = await db
@@ -114,7 +157,7 @@ export async function insertExpense(ctx, data) {
   const db = getDb();
   const [inserted] = await db
     .insert(expenses)
-    .values({ ...data, userId: ctx.userId })
+    .values({ ...mapExpIn(data), userId: ctx.userId })
     .returning();
   return mapExpOut(inserted);
 }
@@ -123,7 +166,7 @@ export async function updateExpense(ctx, id, patch) {
   const db = getDb();
   const [updated] = await db
     .update(expenses)
-    .set(patch)
+    .set(mapExpIn(patch))
     .where(and(eq(expenses.id, id), eq(expenses.userId, ctx.userId)))
     .returning();
   return mapExpOut(updated);
@@ -153,7 +196,7 @@ export async function insertExpensesIgnoreDuplicates(ctx, rows) {
   const db = getDb();
   const inserted = await db
     .insert(expenses)
-    .values(rows.map((r) => ({ ...r, userId: ctx.userId })))
+    .values(rows.map((r) => ({ ...mapExpIn(r), userId: ctx.userId })))
     .onConflictDoNothing()
     .returning({ id: expenses.id });
   return inserted.length;
@@ -185,7 +228,7 @@ export async function insertSubscription(ctx, data) {
   const db = getDb();
   const [inserted] = await db
     .insert(subscriptions)
-    .values({ ...data, userId: ctx.userId })
+    .values({ ...mapSubIn(data), userId: ctx.userId })
     .returning();
   return mapSubOut(inserted);
 }
@@ -194,7 +237,7 @@ export async function updateSubscription(ctx, id, patch) {
   const db = getDb();
   const [updated] = await db
     .update(subscriptions)
-    .set(patch)
+    .set(mapSubIn(patch))
     .where(and(eq(subscriptions.id, id), eq(subscriptions.userId, ctx.userId)))
     .returning();
   return mapSubOut(updated);
@@ -226,7 +269,7 @@ export async function insertGoal(ctx, data) {
   const db = getDb();
   const [inserted] = await db
     .insert(savingsGoals)
-    .values({ ...data, userId: ctx.userId })
+    .values({ ...mapGoalIn(data), userId: ctx.userId })
     .returning();
   return mapGoalOut(inserted);
 }
@@ -235,7 +278,7 @@ export async function updateGoal(ctx, id, patch) {
   const db = getDb();
   const [updated] = await db
     .update(savingsGoals)
-    .set(patch)
+    .set(mapGoalIn(patch))
     .where(and(eq(savingsGoals.id, id), eq(savingsGoals.userId, ctx.userId)))
     .returning();
   return mapGoalOut(updated);
@@ -249,11 +292,11 @@ export async function adjustGoalSaved(ctx, id, deltaPaise) {
       .from(savingsGoals)
       .where(and(eq(savingsGoals.id, id), eq(savingsGoals.userId, ctx.userId)));
     if (!current) return { missing: true };
-    const nextSaved = Number(current.savedPaise) + deltaPaise;
+    const nextSaved = rsToPaise(current.savedRs) + deltaPaise;
     if (nextSaved < 0) return { insufficient: true };
     const [row] = await tx
       .update(savingsGoals)
-      .set({ savedPaise: nextSaved })
+      .set({ savedRs: paiseToRs(nextSaved) })
       .where(and(eq(savingsGoals.id, id), eq(savingsGoals.userId, ctx.userId)))
       .returning();
     return { row: mapGoalOut(row) };
@@ -284,23 +327,26 @@ export async function hasAnyUserData(ctx) {
 export async function seedUserDemo(ctx, { expenseSeed, subscriptionSeed, goalSeed }) {
   const db = getDb();
   await db.transaction(async (tx) => {
-    await tx.insert(expenses).values(expenseSeed).onConflictDoNothing();
-    const insertedSubs = await tx.insert(subscriptions).values(subscriptionSeed).returning();
-    await tx.insert(savingsGoals).values(goalSeed);
+    await tx.insert(expenses).values(expenseSeed.map(mapExpIn)).onConflictDoNothing();
+    const insertedSubs = await tx
+      .insert(subscriptions)
+      .values(subscriptionSeed.map(mapSubIn))
+      .returning();
+    await tx.insert(savingsGoals).values(goalSeed.map(mapGoalIn));
     const histRows = [];
     for (const s of insertedSubs) {
-      if (s.previousAmountPaise && Number(s.previousAmountPaise) !== Number(s.amountPaise)) {
+      if (s.previousAmountRs != null && rsToPaise(s.previousAmountRs) !== rsToPaise(s.amountRs)) {
         histRows.push({
           userId: ctx.userId,
           subscriptionId: s.id,
-          amountPaise: Number(s.previousAmountPaise),
+          amountRs: s.previousAmountRs,
           effectiveDate: '2026-11-28',
           note: 'Previous cycle rate',
         });
         histRows.push({
           userId: ctx.userId,
           subscriptionId: s.id,
-          amountPaise: Number(s.amountPaise),
+          amountRs: s.amountRs,
           effectiveDate: s.nextBillingDate,
           note: 'Price hike detected',
         });
@@ -308,7 +354,7 @@ export async function seedUserDemo(ctx, { expenseSeed, subscriptionSeed, goalSee
         histRows.push({
           userId: ctx.userId,
           subscriptionId: s.id,
-          amountPaise: Number(s.amountPaise),
+          amountRs: s.amountRs,
           effectiveDate: s.nextBillingDate,
           note: 'Current cycle rate',
         });
@@ -339,7 +385,7 @@ export async function listSubscriptionHistory(ctx, subscriptionId) {
   return rows.map((r) => ({
     id: r.id,
     subscriptionId: r.subscriptionId,
-    amountPaise: Number(r.amountPaise),
+    amountPaise: rsToPaise(r.amountRs),
     effectiveDate: r.effectiveDate,
     note: r.note || null,
     createdAt: r.createdAt,
@@ -356,7 +402,7 @@ export async function recordSubscriptionPrice(
     .values({
       userId: ctx.userId,
       subscriptionId,
-      amountPaise,
+      amountRs: paiseToRs(amountPaise),
       effectiveDate,
       note: note || null,
     })
@@ -378,7 +424,7 @@ export async function listGoalContributions(ctx, goalId) {
   return rows.map((r) => ({
     id: r.id,
     goalId: r.goalId,
-    deltaPaise: Number(r.deltaPaise),
+    deltaPaise: rsToPaise(r.deltaRs),
     note: r.note || null,
     contributedAt: r.contributedAt,
     createdAt: r.createdAt,
@@ -390,7 +436,7 @@ export async function recordGoalContribution(ctx, { goalId, deltaPaise, contribu
   await db.insert(goalContributions).values({
     userId: ctx.userId,
     goalId,
-    deltaPaise,
+    deltaRs: paiseToRs(deltaPaise),
     contributedAt,
     note: note || null,
   });

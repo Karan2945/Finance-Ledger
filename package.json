@@ -10,7 +10,9 @@
   "scripts": {
     "start": "node server.mjs",
     "dev": "node --watch server.mjs",
-    "test": "node --test tests/unit/*.test.mjs"
+    "test": "node --test tests/unit/*.test.mjs",
+    "db:studio": "drizzle-kit studio --config=drizzle.config.mjs",
+    "db:push": "drizzle-kit push --config=drizzle.config.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",
@@ -22,5 +24,8 @@
     "papaparse": "^5.5.3",
     "postgres": "^3.4.7",
     "zod": "^4.1.11"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.11"
   }
 }

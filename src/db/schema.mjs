@@ -1,10 +1,10 @@
 import { sql } from 'drizzle-orm';
 import {
-  bigint,
   boolean,
   check,
   date,
   index,
+  numeric,
   pgTable,
   smallint,
   text,
@@ -22,7 +22,7 @@ export const expenses = pgTable(
     id: uuid('id').primaryKey().defaultRandom(),
     userId: uuid('user_id'),
     title: text('title').notNull(),
-    amountPaise: bigint('amount_paise', { mode: 'number' }).notNull(),
+    amountRs: numeric('amount_rs', { precision: 12, scale: 2 }).notNull(),
     category: text('category').notNull().default('Other'),
     spentAt: date('spent_at').notNull(),
     paymentMode: text('payment_mode').notNull().default('upi'),
@@ -36,7 +36,7 @@ export const expenses = pgTable(
     index('expenses_category_idx').on(table.category),
     index('expenses_user_spent_at_idx').on(table.userId, table.spentAt.desc()),
     check('expenses_title_not_empty', sql`char_length(trim(${table.title})) > 0`),
-    check('expenses_amount_positive', sql`${table.amountPaise} > 0`),
+    check('expenses_amount_positive', sql`${table.amountRs} > 0`),
     check(
       'expenses_payment_mode_valid',
       sql`${table.paymentMode} in ('upi', 'card', 'debit', 'cash', 'bank', 'other')`
@@ -50,8 +50,8 @@ export const subscriptions = pgTable(
     id: uuid('id').primaryKey().defaultRandom(),
     userId: uuid('user_id'),
     name: text('name').notNull(),
-    amountPaise: bigint('amount_paise', { mode: 'number' }).notNull(),
-    previousAmountPaise: bigint('previous_amount_paise', { mode: 'number' }),
+    amountRs: numeric('amount_rs', { precision: 12, scale: 2 }).notNull(),
+    previousAmountRs: numeric('previous_amount_rs', { precision: 12, scale: 2 }),
     cadence: text('cadence').notNull(),
     billingAnchorDay: smallint('billing_anchor_day').notNull(),
     autoRenew: boolean('auto_renew').notNull().default(true),
@@ -68,10 +68,10 @@ export const subscriptions = pgTable(
       table.nextBillingDate
     ),
     check('subscriptions_name_not_empty', sql`char_length(trim(${table.name})) > 0`),
-    check('subscriptions_amount_positive', sql`${table.amountPaise} > 0`),
+    check('subscriptions_amount_positive', sql`${table.amountRs} > 0`),
     check(
       'subscriptions_previous_amount_positive',
-      sql`${table.previousAmountPaise} is null or ${table.previousAmountPaise} > 0`
+      sql`${table.previousAmountRs} is null or ${table.previousAmountRs} > 0`
     ),
     check('subscriptions_cadence_valid', sql`${table.cadence} in ('monthly', 'quarterly', 'yearly')`),
     check('subscriptions_anchor_day_range', sql`${table.billingAnchorDay} between 1 and 31`),
@@ -86,7 +86,7 @@ export const subscriptionPriceHistory = pgTable(
     subscriptionId: uuid('subscription_id')
       .notNull()
       .references(() => subscriptions.id, { onDelete: 'cascade' }),
-    amountPaise: bigint('amount_paise', { mode: 'number' }).notNull(),
+    amountRs: numeric('amount_rs', { precision: 12, scale: 2 }).notNull(),
     effectiveDate: date('effective_date').notNull(),
     note: text('note'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -106,16 +106,16 @@ export const savingsGoals = pgTable(
     id: uuid('id').primaryKey().defaultRandom(),
     userId: uuid('user_id'),
     name: text('name').notNull(),
-    targetPaise: bigint('target_paise', { mode: 'number' }).notNull(),
-    savedPaise: bigint('saved_paise', { mode: 'number' }).notNull().default(0),
+    targetRs: numeric('target_rs', { precision: 12, scale: 2 }).notNull(),
+    savedRs: numeric('saved_rs', { precision: 12, scale: 2 }).notNull().default('0.00'),
     targetDate: date('target_date'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
     index('savings_goals_user_created_at_idx').on(table.userId, table.createdAt),
     check('savings_goals_name_not_empty', sql`char_length(trim(${table.name})) > 0`),
-    check('savings_goals_target_positive', sql`${table.targetPaise} > 0`),
-    check('savings_goals_saved_non_negative', sql`${table.savedPaise} >= 0`),
+    check('savings_goals_target_positive', sql`${table.targetRs} > 0`),
+    check('savings_goals_saved_non_negative', sql`${table.savedRs} >= 0`),
   ]
 );
 
@@ -127,7 +127,7 @@ export const goalContributions = pgTable(
     goalId: uuid('goal_id')
       .notNull()
       .references(() => savingsGoals.id, { onDelete: 'cascade' }),
-    deltaPaise: bigint('delta_paise', { mode: 'number' }).notNull(),
+    deltaRs: numeric('delta_rs', { precision: 12, scale: 2 }).notNull(),
     note: text('note'),
     contributedAt: date('contributed_at').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
