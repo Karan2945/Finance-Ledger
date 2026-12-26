@@ -63,6 +63,10 @@ app.get('/login', (_req, res) => {
   res.redirect(302, '/src/html/login.html');
 });
 
+app.get('/google987ed98aa62371cf.html', (_req, res) => {
+  res.type('text/html').send('google-site-verification: google987ed98aa62371cf.html');
+});
+
 // Clean route aliases
 for (const page of ['expenses', 'subscriptions', 'goals', 'analytics', 'settings']) {
   app.get(`/${page}`, (_req, res) => {
