@@ -92,6 +92,14 @@ function userCtx(req) {
   return { userId: req.user.id, accessToken: req.accessToken };
 }
 
+function getRequestOrigin(req) {
+  const proto = String(req.headers['x-forwarded-proto'] || req.protocol || 'https').split(',')[0].trim();
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'ledgerflow-finance-tracker.vercel.app')
+    .split(',')[0]
+    .trim();
+  return `${proto}://${host}`;
+}
+
 function sendZodError(res, zodError) {
   const details = zodError.issues.map((i) => ({
     path: i.path.join('.'),
@@ -220,6 +228,9 @@ router.post(
     const { data, error } = await supabase.auth.signUp({
       email: parsed.data.email,
       password: parsed.data.password,
+      options: {
+        emailRedirectTo: `${getRequestOrigin(req)}/login?confirmed=1`,
+      },
     });
 
     if (error) {
@@ -287,9 +298,7 @@ router.post(
     if (!parsed.success) return sendZodError(res, parsed.error);
 
     const supabase = getSupabaseAuthClient();
-    const proto = req.headers['x-forwarded-proto'] || req.protocol || 'https';
-    const host = req.headers['x-forwarded-host'] || req.headers.host;
-    const redirectTo = `${proto}://${host}/src/html/login.html?mode=reset`;
+    const redirectTo = `${getRequestOrigin(req)}/src/html/login.html?mode=reset`;
 
     await supabase.auth.resetPasswordForEmail(parsed.data.email, { redirectTo });
     // Always return generic success message to prevent email enumeration

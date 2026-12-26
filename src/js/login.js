@@ -84,6 +84,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (accessToken && (hashParams.get('type') === 'recovery' || window.location.search.includes('mode=reset'))) {
     resetTokens = { accessToken, refreshToken: refreshToken || undefined };
     setMode('reset');
+  } else if (hashParams.get('type') === 'signup' || window.location.search.includes('confirmed=1')) {
+    showMessage('Email confirmed! You can now sign in with your account.', 'ok');
+    if (window.location.hash || window.location.search) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
   } else {
     // If already signed in, jump straight to Dashboard
     try {
